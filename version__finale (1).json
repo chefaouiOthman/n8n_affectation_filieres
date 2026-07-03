@@ -1,0 +1,2771 @@
+{
+  "name": "M1_Test_Twilio",
+  "nodes": [
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $(\"Parser VOEUX\").item.json.tel }}",
+        "message": "=Erreur lors de la saisie : {{ $json.error_msg }}  Veuillez réessayer avec le format correct.",
+        "options": {
+          "statusCallback": ""
+        }
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        1248
+      ],
+      "id": "424da348-15cd-4185-98cb-29ad1c768776",
+      "name": "[q0] SMS erreur → étudiant",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "com.twilio.messaging.inbound-message.received"
+        ]
+      },
+      "type": "n8n-nodes-base.twilioTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        1056
+      ],
+      "id": "2d35134f-1182-4e40-80eb-6b348c3ebbb8",
+      "name": "[q0] SMS entrant — Twilio Trigger",
+      "webhookId": "19c8cf6f-4aa5-43c5-a080-a94ddb58a28c",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 949693241,
+          "mode": "list",
+          "cachedResultName": "Journal_Transitions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=949693241"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_etudiant": "={{ $(\"Parser VOEUX\").item.json.tel }}",
+            "etat_avant": "q0",
+            "symbole": "VOEUX",
+            "etat_apres": "q1",
+            "timestamp": "={{ $(\"Parser VOEUX\").item.json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_avant",
+              "displayName": "etat_avant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "symbole",
+              "displayName": "symbole",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_apres",
+              "displayName": "etat_apres",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1264,
+        768
+      ],
+      "id": "948ee8f6-ae13-4d00-af05-2f154f35a9a4",
+      "name": "[q0→q1] Journal transition"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "tel",
+              "lookupValue": "={{ $(\"Parser VOEUX\").item.json.tel }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "id": "d415d9aa-e16a-401e-992f-49aab327308d",
+      "name": "Lookup Note",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        768
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "20707d90-bd44-4b97-a238-870647c7ace7",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        1840
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "ea149d1c-b33f-4cfa-984e-7aede9fde6af",
+      "name": "Fetch All Students",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        1840
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o45gmkb3uptvCGh9",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "id": "cc6922cb-5d38-4f70-a12d-e754edc47e65",
+      "name": "Wait 24h",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        816,
+        1760
+      ],
+      "webhookId": "acd6e72e-6ac1-415d-9a3f-6caf41f0b34f"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "d60fa2af-8f1a-4a10-b466-62d0d13d3d49",
+      "name": "Fetch Updated Students",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1264,
+        1840
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o45gmkb3uptvCGh9",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "note_moyenne",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1480369a-7348-474a-a527-f8a768a34490",
+      "name": "Sort By Note",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        1840
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Filieres"
+        },
+        "options": {}
+      },
+      "id": "1c65f3bf-eee1-4822-a392-72406c30de09",
+      "name": "Fetch Filieres",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1712,
+        1840
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {},
+      "id": "1d0e4a8d-11f7-40cf-8ffe-0dceacfae5db",
+      "name": "Limit To One",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        1760
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const etudiants = $('Sort By Note').all().map(item => item.json);\nconst filieresRaw = $('Fetch Filieres').all().map(item => item.json);\n\nlet filieres = {};\nfilieresRaw.forEach(f => {\n  let id = f.id_filiere ? f.id_filiere.toString().trim() : \"\";\n  filieres[id] = { nom: f.nom, id: id, places: parseInt(f.places_restantes) || 0 };\n});\n\n// NETTOYAGE DES CLÉS pour tous les étudiants\nlet etudiantsClean = etudiants.map(etudiant => {\n  let clean = {};\n  for (let key in etudiant) {\n    clean[key.trim()] = etudiant[key];\n  }\n  return clean;\n});\n\n// SÉPARATION : étudiants avec vœux vs sans vœux\nlet avecVoeux = [];\nlet sansVoeux = [];\n\nfor (let etudiant of etudiantsClean) {\n  let voeu1 = etudiant.voeu1;\n  if (voeu1 === null || voeu1 === undefined || voeu1 === \"\" || voeu1.toString().trim() === \"\") {\n    sansVoeux.push(etudiant);\n  } else {\n    avecVoeux.push(etudiant);\n  }\n}\n\nlet resultats = [];\nlet classement = 1;\n\n// ===== PHASE 1 : Étudiants avec vœux =====\nfor (let etudiant of avecVoeux) {\n  let affecte = false;\n  let choixFinalID = \"0\";\n  let nomFiliereAffectee = \"Liste d'attente\";\n  let telephone = etudiant.tel || \"Inconnu\";\n\n  for (let i = 1; i <= 7; i++) {\n    let voeuID = etudiant[`voeu${i}`] ? etudiant[`voeu${i}`].toString().trim() : null;\n    if (voeuID && filieres[voeuID] && filieres[voeuID].places > 0) {\n      choixFinalID = voeuID;\n      nomFiliereAffectee = filieres[voeuID].nom;\n      filieres[voeuID].places -= 1;\n      affecte = true;\n      break;\n    }\n  }\n\n  resultats.push({\n    json: {\n      tel: telephone,\n      note: etudiant.note_moyenne,\n      id_filiere_affectee: choixFinalID,\n      nom_filiere: nomFiliereAffectee,\n      status: affecte ? \"Admis\" : \"En attente\",\n      classement: classement,\n      etat_afd: \"q3\",\n      affectation_type: \"Choix\"\n    }\n  });\n  \n  classement++;\n}\n\n// ===== PHASE 2 : Étudiants sans vœux =====\nfor (let etudiant of sansVoeux) {\n  let affecte = false;\n  let choixFinalID = \"0\";\n  let nomFiliereAffectee = \"Liste d'attente\";\n  let telephone = etudiant.tel || \"Inconnu\";\n\n  // Chercher n'importe quelle filière avec des places disponibles\n  for (let filiereID in filieres) {\n    if (filieres[filiereID].places > 0) {\n      choixFinalID = filiereID;\n      nomFiliereAffectee = filieres[filiereID].nom;\n      filieres[filiereID].places -= 1;\n      affecte = true;\n      break;\n    }\n  }\n\n  resultats.push({\n    json: {\n      tel: telephone,\n      note: etudiant.note_moyenne,\n      id_filiere_affectee: choixFinalID,\n      nom_filiere: nomFiliereAffectee,\n      status: affecte ? \"Admis\" : \"En attente\",\n      classement: classement,\n      etat_afd: \"q3\",\n      affectation_type: \"D'office\"\n    }\n  });\n  \n  classement++;\n}\n\nreturn resultats;"
+      },
+      "id": "c381a2a2-ac1d-4f55-999c-dc454d2623ea",
+      "name": "Affectation Algorithme",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        1840
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ $json.Body.toUpperCase().startsWith('VOEUX') ? 1 : ($json.Body.toUpperCase().startsWith('CHGT') ? 0 : 2) }}"
+      },
+      "id": "28095c64-1b4c-4db2-80aa-9f9142405f24",
+      "name": "Identifier type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        144,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.all()[0];\nconst raw = item.json.Body || item.json.body || \"\";\nconst body = raw.trim().toUpperCase();\nconst tel = item.json.From || item.json.from || \"INCONNU\";\n\nconst partie = body.replace(\"VOEUX\", \"\").trim();\nconst voeux_nums = partie.split(/\\s+/)\n  .filter(v => v !== \"\")\n  .map(v => parseInt(v));\n\n// E2 : Vide\nif (voeux_nums.length === 0 || !partie) {\n  return [{ json: {tel, resultat_analyse: \"E2\", error_msg: \"Liste de vœux vide\" } }];\n}\n\n// E3 : IDs invalides\nconst invalides = voeux_nums.filter(v => isNaN(v) || v < 1 || v > 7);\nif (invalides.length > 0) {\n  return [{ json: {tel, resultat_analyse: \"E3\", error_msg: \"ID invalide 1-7\" } }];\n}\n\n// E4 : Doublons\nif (new Set(voeux_nums).size !== voeux_nums.length) {\n  return [{ json: {tel, resultat_analyse: \"E4\", error_msg: \"Doublons interdits\" } }];\n}\n\n// --- AJOUT DU CONTRÔLE DE NOMBRE EXACT (E5) ---\nif (voeux_nums.length !== 7) {\n  return [{ json: {tel, resultat_analyse: \"E5\", error_msg: \"Veuillez fournir exactement 7 choix\" } }];\n}\n\n// --- SUCCÈS ---\nreturn [{ json: {\n  resultat_analyse: \"OK\",\n  valide: true,\n  tel,\n  voeux_ids: voeux_nums,\n  voeu1: voeux_nums[0],\n  voeu2: voeux_nums[1],\n  voeu3: voeux_nums[2],\n  voeu4: voeux_nums[3],\n  voeu5: voeux_nums[4],\n  voeu6: voeux_nums[5],\n  voeu7: voeux_nums[6],\n  etat_afd: \"q1\",\n  timestamp: new Date().toISOString()\n}}];"
+      },
+      "id": "529fea85-ca4d-4dbb-96c2-282a46b6aba9",
+      "name": "Parser VOEUX",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.all()[0];\nconst raw = item.json.Body || item.json.body || \"\";\nconst body = raw.trim().toUpperCase();\nconst tel = item.json.From || item.json.from || \"INCONNU\";\n\n// On extrait le numéro après le mot CHGT (ex: CHGT 2 -> 2)\nconst match = body.match(/\\d+/);\nconst filiereId = match ? parseInt(match[0]) : null;\n\n// Validation simple de l'ID\nif (!filiereId || filiereId < 1 || filiereId > 7) {\n  return { \n    valide: false, \n    tel, \n    error_msg: \"ID de filière invalide pour le recours (1-7).\" \n  };\n}\n\nreturn {\n  valide: true,\n  tel,\n  filiere_recours: filiereId,\n  etat_afd: \"Recours_Demande\" // On prépare le changement d'état\n};"
+      },
+      "id": "73bd00ea-bf44-4bfb-9580-d43ebe7a272f",
+      "name": "Parser CHGT",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "output": "={{ ({\"OK\": 0, \"E2\": 1, \"E3\": 2, \"E4\": 3})[$json.resultat_analyse] }}"
+      },
+      "id": "5a0e372f-fe45-4d79-8600-cfbf08635b99",
+      "name": "Routeur Erreurs VOEUX",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        592,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ $json.voeu1 === \"\" || $json.voeu1 === null || $json.voeu1 === undefined ? 0 : 1 }}"
+      },
+      "id": "e7278a14-ee3a-47eb-9c3a-a0611d24b72d",
+      "name": "Check Progress",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        368,
+        1840
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "tel",
+              "lookupValue": "={{ $(\"Parser CHGT\").item.json.tel }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "id": "3b049810-1de7-4495-b880-1a0cd8b3025f",
+      "name": "Fetch Current State",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        480
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o45gmkb3uptvCGh9",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.etat_afd }}",
+              "rightValue": "q3",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "f89310ad-eca6-4c04-b57d-6f7d822b76fe"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3dc488f2-cde7-41c9-a8bf-911e50e0d37e",
+      "name": "Strict Check q3",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        816,
+        480
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2592,
+        1840
+      ],
+      "id": "931e0824-d705-4a91-a60a-0e0952f1e6f1",
+      "name": "Wait 24h (simulation 5min)",
+      "webhookId": "803fa5a8-228d-487e-8a8b-10e92660335d"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "etat_afd",
+              "lookupValue": "q3"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2880,
+        1680
+      ],
+      "id": "c14d686d-5d18-4a68-85de-6354dc0de3d1",
+      "name": "Sélection des Silencieux (q3)",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const demandeurs = $input.all().map(item => item.json);\n\n// 1. VOTRE DICTIONNAIRE OFFICIEL (Basé sur votre image)\nconst mappingNoms = {\n  \"1\": \"Génie des Systèmes Industriels (GI)\",\n  \"2\": \"Intelligence Artificielle et Génie Informatique (IAGI)\",\n  \"3\": \"Génie des Systèmes Mécaniques Industriels\",\n  \"4\": \"Génie Electromécanique\",\n  \"5\": \"Cybersécurité et Cloud Computing\",\n  \"6\": \"Génie Mécatronique pour l'Automobile et l'Aéronautique\",\n  \"7\": \"Management des Systèmes Electriques Intelligents\"\n};\n\n// 2. PRÉPARATION DES DONNÉES\nlet etudiants = demandeurs.map(d => {\n  const texteProv = (d.filiere_provisoire || \"\").toUpperCase();\n  let actuelleId = \"\";\n\n  // On identifie l'ID de la filière actuelle en cherchant des mots-clés ou le sigle\n  if (texteProv.includes(\"(GI)\")) actuelleId = \"1\";\n  else if (texteProv.includes(\"(IAGI)\")) actuelleId = \"2\";\n  else if (texteProv.includes(\"MÉCANIQUES\")) actuelleId = \"3\";\n  else if (texteProv.includes(\"ELECTROMÉCANIQUE\")) actuelleId = \"4\";\n  else if (texteProv.includes(\"CYBERSÉCURITÉ\")) actuelleId = \"5\";\n  else if (texteProv.includes(\"MÉCATRONIQUE\")) actuelleId = \"6\";\n  else if (texteProv.includes(\"MANAGEMENT\")) actuelleId = \"7\";\n  else actuelleId = (d.id_filiere_affectee || \"\").toString().trim();\n\n  return {\n    tel: (d.tel || \"Inconnu\").toString().trim(),\n    actuelle: actuelleId, \n    voulue: (d.filiere_recours || \"\").toString().trim(),\n    nom_origine: d.filiere_provisoire,\n    note: parseFloat(d.note_moyenne) || 0,\n    traite: false,\n    nouveau_statut: \"q6\"\n  };\n});\n\n// 3. TRI PAR MÉRITE\netudiants.sort((a, b) => b.note - a.note);\n\n// 4. RECHERCHE DE CYCLE\nfunction trouverCycle(indexDepart, cheminActuel) {\n  let dernier = cheminActuel[cheminActuel.length - 1];\n  for (let i = 0; i < etudiants.length; i++) {\n    if (etudiants[i].traite) continue;\n    if (etudiants[i].actuelle === dernier.voulue && etudiants[i].actuelle !== \"\") {\n      if (etudiants[i].voulue === etudiants[indexDepart].actuelle) return [...cheminActuel, etudiants[i]];\n      if (cheminActuel.length < 10) { // On autorise des cycles plus longs\n        let cycleLong = trouverCycle(indexDepart, [...cheminActuel, etudiants[i]]);\n        if (cycleLong) return cycleLong;\n      }\n    }\n  }\n  return null;\n}\n\nfor (let i = 0; i < etudiants.length; i++) {\n  if (etudiants[i].traite) continue;\n  let cycle = trouverCycle(i, [etudiants[i]]);\n  if (cycle) {\n    cycle.forEach(e => {\n      e.nouveau_statut = \"q5\";\n      e.traite = true;\n    });\n  }\n}\n\n// 5. FORMATAGE FINAL POUR GOOGLE SHEETS\nreturn etudiants.map(e => {\n  const nomFinal = e.nouveau_statut === \"q5\" \n    ? (mappingNoms[e.voulue] || \"Filière ID \" + e.voulue) \n    : e.nom_origine;\n\n  return {\n    json: {\n      tel: e.tel,\n      etat_afd: e.nouveau_statut,\n      filiere_definitive_nom: nomFinal,\n      message_resultat: e.nouveau_statut === \"q5\" \n        ? `Permutation acceptée ! Nouvelle filière : ${nomFinal}.`\n        : `Maintien dans votre filière actuelle : ${e.nom_origine}.`\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3104,
+        2032
+      ],
+      "id": "997b2ec7-5564-48d8-a30e-624218ab24ba",
+      "name": "Algorithme de Permutation Circulaire"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "etat_afd",
+              "lookupValue": "q4"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2880,
+        2032
+      ],
+      "id": "a65e8a90-cc96-4383-b39b-759d63efa521",
+      "name": "Sélection des Recours (q4)",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.etat_afd }}",
+                    "rightValue": "q5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2aeb4ca1-ccd1-461e-b327-9ca8639c0c88"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "accordé"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "84978417-8ebc-4435-95f7-0ffeab8497d6",
+                    "leftValue": "={{ $json.etat_afd }}",
+                    "rightValue": "q6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "refusé"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3312,
+        2032
+      ],
+      "id": "87605c29-d53d-47ed-848b-bcb17a56251d",
+      "name": "Aiguillage : Accordé vs Refusé"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tel": "={{ $json.tel }}",
+            "etat_afd": "q7",
+            "filiere_definitive": "={{ $json.filiere_provisoire }}"
+          },
+          "matchingColumns": [
+            "tel"
+          ],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rang",
+              "displayName": "rang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu1",
+              "displayName": "voeu1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu2",
+              "displayName": "voeu2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu3",
+              "displayName": "voeu3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu4",
+              "displayName": "voeu4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu5",
+              "displayName": "voeu5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu6",
+              "displayName": "voeu6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu7",
+              "displayName": "voeu7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_afd",
+              "displayName": "etat_afd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sms_soumis",
+              "displayName": "sms_soumis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_provisoire",
+              "displayName": "filiere_provisoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_definitive",
+              "displayName": "filiere_definitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_soumission",
+              "displayName": "timestamp_soumission",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_relance",
+              "displayName": "timestamp_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_recours",
+              "displayName": "timestamp_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note_moyenne",
+              "displayName": "note_moyenne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_recours",
+              "displayName": "filiere_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "affectation_type",
+              "displayName": "affectation_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3888,
+        1664
+      ],
+      "id": "de16acb0-38ef-416e-9089-35794a8f8cbb",
+      "name": "Clôture Automatique Silencieux (q7)"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tel": "={{ $('Algorithme de Permutation Circulaire').item.json.tel }}",
+            "etat_afd": "q7",
+            "filiere_definitive": "={{ $('Algorithme de Permutation Circulaire').item.json.filiere_definitive_nom }}"
+          },
+          "matchingColumns": [
+            "tel"
+          ],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rang",
+              "displayName": "rang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu1",
+              "displayName": "voeu1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu2",
+              "displayName": "voeu2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu3",
+              "displayName": "voeu3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu4",
+              "displayName": "voeu4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu5",
+              "displayName": "voeu5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu6",
+              "displayName": "voeu6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu7",
+              "displayName": "voeu7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_afd",
+              "displayName": "etat_afd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sms_soumis",
+              "displayName": "sms_soumis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_provisoire",
+              "displayName": "filiere_provisoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_definitive",
+              "displayName": "filiere_definitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_soumission",
+              "displayName": "timestamp_soumission",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_relance",
+              "displayName": "timestamp_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_recours",
+              "displayName": "timestamp_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note_moyenne",
+              "displayName": "note_moyenne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_recours",
+              "displayName": "filiere_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "affectation_type",
+              "displayName": "affectation_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3888,
+        1904
+      ],
+      "id": "f7b80518-f091-4fb9-89c4-b1ea6abe1753",
+      "name": "Validation Finale Recours (q7)"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "filiere_definitive": "={{ $json.filiere_provisoire }}",
+            "etat_afd": "q7",
+            "tel": "={{ $json.tel }}"
+          },
+          "matchingColumns": [
+            "tel"
+          ],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rang",
+              "displayName": "rang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu1",
+              "displayName": "voeu1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu2",
+              "displayName": "voeu2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu3",
+              "displayName": "voeu3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu4",
+              "displayName": "voeu4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu5",
+              "displayName": "voeu5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu6",
+              "displayName": "voeu6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu7",
+              "displayName": "voeu7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_afd",
+              "displayName": "etat_afd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sms_soumis",
+              "displayName": "sms_soumis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_provisoire",
+              "displayName": "filiere_provisoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_definitive",
+              "displayName": "filiere_definitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_soumission",
+              "displayName": "timestamp_soumission",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_relance",
+              "displayName": "timestamp_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_recours",
+              "displayName": "timestamp_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note_moyenne",
+              "displayName": "note_moyenne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_recours",
+              "displayName": "filiere_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "affectation_type",
+              "displayName": "affectation_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3888,
+        2112
+      ],
+      "id": "08b5c964-6616-4a77-b95f-9cbcd528b507",
+      "name": "Validation Finale Recours (q7)1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tel": "={{ $json.tel }}",
+            "etat_afd": "={{ $json.etat_afd }}",
+            "filiere_provisoire": "={{ $json.nom_filiere }}",
+            "affectation_type": "={{ $json.affectation_type }}"
+          },
+          "matchingColumns": [
+            "tel"
+          ],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rang",
+              "displayName": "rang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu1",
+              "displayName": "voeu1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu2",
+              "displayName": "voeu2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu3",
+              "displayName": "voeu3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu4",
+              "displayName": "voeu4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu5",
+              "displayName": "voeu5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu6",
+              "displayName": "voeu6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu7",
+              "displayName": "voeu7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_afd",
+              "displayName": "etat_afd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sms_soumis",
+              "displayName": "sms_soumis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_provisoire",
+              "displayName": "filiere_provisoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_definitive",
+              "displayName": "filiere_definitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_soumission",
+              "displayName": "timestamp_soumission",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_relance",
+              "displayName": "timestamp_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_recours",
+              "displayName": "timestamp_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note_moyenne",
+              "displayName": "note_moyenne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_recours",
+              "displayName": "filiere_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "affectation_type",
+              "displayName": "affectation_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        1840
+      ],
+      "id": "5d3218b2-3bf7-4fc3-8cc8-2af15809c98c",
+      "name": "Update Student Assignments",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o45gmkb3uptvCGh9",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tel": "={{ $json.tel }}",
+            "etat_afd": "q4",
+            "timestamp_recours": "={{ $now.toISO() }}",
+            "filiere_recours": "={{ $(\"Parser CHGT\").item.json.filiere_recours }}"
+          },
+          "matchingColumns": [
+            "tel"
+          ],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rang",
+              "displayName": "rang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu1",
+              "displayName": "voeu1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu2",
+              "displayName": "voeu2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu3",
+              "displayName": "voeu3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu4",
+              "displayName": "voeu4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu5",
+              "displayName": "voeu5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu6",
+              "displayName": "voeu6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu7",
+              "displayName": "voeu7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_afd",
+              "displayName": "etat_afd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sms_soumis",
+              "displayName": "sms_soumis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_provisoire",
+              "displayName": "filiere_provisoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_definitive",
+              "displayName": "filiere_definitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_soumission",
+              "displayName": "timestamp_soumission",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_relance",
+              "displayName": "timestamp_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_recours",
+              "displayName": "timestamp_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note_moyenne",
+              "displayName": "note_moyenne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_recours",
+              "displayName": "filiere_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "affectation_type",
+              "displayName": "affectation_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        384
+      ],
+      "id": "2c2ae992-ea15-4078-b6f4-2503fe59628a",
+      "name": "Record Recours Request",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o45gmkb3uptvCGh9",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0",
+          "mode": "list",
+          "cachedResultName": "GEN02_Affectation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Etudiants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BtlWEUVeTwPZSNRrgzrU5alxvBaOpX59iPGNWQdYZj0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tel": "={{ $(\"Parser VOEUX\").item.json.tel }}",
+            "rang": "",
+            "voeu2": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[1] }}",
+            "voeu3": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[2] }}",
+            "voeu4": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[3] }}",
+            "voeu5": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[4] }}",
+            "voeu6": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[5] }}",
+            "voeu7": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[6] }}",
+            "etat_afd": "={{ $(\"Parser VOEUX\").item.json.etat_afd }}",
+            "timestamp_soumission": "={{ $(\"Parser VOEUX\").item.json.timestamp }}",
+            "note_moyenne": "={{ $json.note_moyenne }}",
+            "voeu1": "={{ $(\"Parser VOEUX\").item.json.voeux_ids[0] }}"
+          },
+          "matchingColumns": [
+            "tel"
+          ],
+          "schema": [
+            {
+              "id": "id_etudiant",
+              "displayName": "id_etudiant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rang",
+              "displayName": "rang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "voeu1",
+              "displayName": "voeu1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu2",
+              "displayName": "voeu2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu3",
+              "displayName": "voeu3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu4",
+              "displayName": "voeu4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu5",
+              "displayName": "voeu5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu6",
+              "displayName": "voeu6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "voeu7",
+              "displayName": "voeu7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "etat_afd",
+              "displayName": "etat_afd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sms_soumis",
+              "displayName": "sms_soumis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_provisoire",
+              "displayName": "filiere_provisoire",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_definitive",
+              "displayName": "filiere_definitive",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_soumission",
+              "displayName": "timestamp_soumission",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_relance",
+              "displayName": "timestamp_relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp_recours",
+              "displayName": "timestamp_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note_moyenne",
+              "displayName": "note_moyenne",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "filiere_recours",
+              "displayName": "filiere_recours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "affectation_type",
+              "displayName": "affectation_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1056,
+        768
+      ],
+      "id": "2c1e6bf0-33d7-49f6-95dc-a8f82df2442e",
+      "name": "[q1] Enregistrer voeux"
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "={{ \"Félicitations ! Votre demande vers \" + $json.filiere_definitive_nom + \" est acceptée (État q5). Votre affectation est désormais définitive (q7).\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        3568,
+        1904
+      ],
+      "id": "d92c2a32-69fc-4107-9ba2-5ec160bdcb93",
+      "name": "Préparation SMS Succès (q5)",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "=pour votre demande. Vous maintenez votre place en \" + $(\"Algorithme de Permutation Circulaire\").item.json.filiere_definitive_nom + \" (État q6). Votre affectation est désormais définitive (q7).\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        3568,
+        2160
+      ],
+      "id": "503ec2ae-b872-4339-95cc-cc37c5a6a6d0",
+      "name": "Préparation SMS Maintien (q6)",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "={{ \"Bonjour ! Vos 7 vœux ont été bien enregistrés dans le système. Votre note moyenne de \" + $(\"Lookup Note\").item.json.note_moyenne + \" a été récupérée avec succès. Votre dossier est complet.\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1504,
+        768
+      ],
+      "id": "0441b197-1c6e-4c53-94c6-5b4eea707043",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $(\"Affectation Algorithme\").item.json.tel }}",
+        "message": "={{ $(\"Affectation Algorithme\").item.json.status === \"Admis\" ? \"Félicitations, vous êtes rang \" + $(\"Affectation Algorithme\").item.json.classement + \" et admis en \" + $(\"Affectation Algorithme\").item.json.nom_filiere : \"Vous êtes actuellement en Liste d'attente pour vos vœux.\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        1856
+      ],
+      "id": "a6b042cf-2634-4d7f-9d0c-81d91277d16d",
+      "name": "Sms resultat provisoire",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.From }}",
+        "message": "Désolé, votre message n'a pas été reconnu.  Pour soumettre vos vœux, envoyez : VOEUX suivi de vos choix (ex: VOEUX 1 2 3 4 5 6 7).  Pour demander un changement, envoyez : CHGT suivi du numéro de filière (ex: CHGT 4).",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        400,
+        1376
+      ],
+      "id": "b06f31e8-8965-4db9-9da0-93d27d149333",
+      "name": "Commande Inconnu",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $(\"Parser CHGT\").item.json.tel }}",
+        "message": "=Action impossible. Votre état actuel ne permet pas de demander un recours. (État q3 requis).",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        592
+      ],
+      "id": "1a23313a-557f-4bde-a625-6d9611473d33",
+      "name": "etat different de q3",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $(\"Parser CHGT\").item.json.tel }}",
+        "message": "={{ \"Demande de recours enregistrée. Vous gardez votre place en \" + $(\"Fetch Current State\").item.json.filiere_provisoire + \" en attendant l'étude de votre changement vers la filière \" + $(\"Parser CHGT\").item.json.filiere_recours }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        368
+      ],
+      "id": "1322d171-439c-4653-b23c-6959e4b88e4c",
+      "name": "demande enregistree",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "Attention : Vous n'avez pas encore soumis vos vœux d'affectation. Veuillez envoyer VOEUX suivi de vos 7 choix (ex: VOEUX 1 2 3 4 5 6 7) avant la clôture.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        608,
+        1728
+      ],
+      "id": "8b0b1332-44a7-4e0a-bb5c-645dd685e6d7",
+      "name": "Alerte",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        1904
+      ],
+      "id": "28af4b7a-e987-4f15-a6ff-fcd1a5b472a3",
+      "name": "wait 24h",
+      "webhookId": "52ccf829-8159-4289-ab12-b5375338a308"
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "=L'étude de votre recours est terminée. Pour des raisons de capacité, vous maintenez votre affectation initiale en : {{ $json.filiere_provisoire }}. Cette décision est désormais définitive.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        4128,
+        2128
+      ],
+      "id": "77df6a98-646b-4451-90d5-81c061629013",
+      "name": "Préparation SMS Succès (q5)1",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "=Félicitations ! Votre demande de recours a été validée. Votre affectation finale est désormais : {{ $json.filiere_recours }}. Bienvenue dans votre nouvelle filière !",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        4192,
+        1936
+      ],
+      "id": "86676e96-3413-4908-b24c-54acd34343d0",
+      "name": "Préparation SMS Succès (q5)2",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+18316075094",
+        "to": "={{ $json.tel }}",
+        "message": "=Votre affectation en {{ $json.filiere_provisoire }} a été validée définitivement (État q7). Vous n'avez pas émis de vœu de changement, votre place est donc confirmée. Bonne rentrée !",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        4208,
+        1648
+      ],
+      "id": "295fe722-c274-4df2-9b42-ce974400d3a6",
+      "name": "Préparation SMS Succès (q5)3",
+      "credentials": {
+        "twilioApi": {
+          "id": "9MWTuTPAszEpdnBo",
+          "name": "Twilio account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "[q0→q1] Journal transition": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Note": {
+      "main": [
+        [
+          {
+            "node": "[q1] Enregistrer voeux",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch All Students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch All Students": {
+      "main": [
+        [
+          {
+            "node": "Check Progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 24h": {
+      "main": [
+        [
+          {
+            "node": "Limit To One",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Updated Students": {
+      "main": [
+        [
+          {
+            "node": "Sort By Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort By Note": {
+      "main": [
+        [
+          {
+            "node": "Fetch Filieres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit To One": {
+      "main": [
+        [
+          {
+            "node": "Fetch Updated Students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Filieres": {
+      "main": [
+        [
+          {
+            "node": "Affectation Algorithme",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Affectation Algorithme": {
+      "main": [
+        [
+          {
+            "node": "Update Student Assignments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Identifier type": {
+      "main": [
+        [
+          {
+            "node": "Parser CHGT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parser VOEUX",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Commande Inconnu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser VOEUX": {
+      "main": [
+        [
+          {
+            "node": "Routeur Erreurs VOEUX",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser CHGT": {
+      "main": [
+        [
+          {
+            "node": "Fetch Current State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Routeur Erreurs VOEUX": {
+      "main": [
+        [
+          {
+            "node": "Lookup Note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[q0] SMS erreur → étudiant",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[q0] SMS erreur → étudiant",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "[q0] SMS erreur → étudiant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Progress": {
+      "main": [
+        [
+          {
+            "node": "Alerte",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "wait 24h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Current State": {
+      "main": [
+        [
+          {
+            "node": "Strict Check q3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strict Check q3": {
+      "main": [
+        [
+          {
+            "node": "Record Recours Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "etat different de q3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 24h (simulation 5min)": {
+      "main": [
+        [
+          {
+            "node": "Sélection des Recours (q4)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sélection des Silencieux (q3)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sélection des Silencieux (q3)": {
+      "main": [
+        [
+          {
+            "node": "Clôture Automatique Silencieux (q7)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Algorithme de Permutation Circulaire": {
+      "main": [
+        [
+          {
+            "node": "Aiguillage : Accordé vs Refusé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sélection des Recours (q4)": {
+      "main": [
+        [
+          {
+            "node": "Algorithme de Permutation Circulaire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aiguillage : Accordé vs Refusé": {
+      "main": [
+        [
+          {
+            "node": "Préparation SMS Succès (q5)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Préparation SMS Maintien (q6)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Student Assignments": {
+      "main": [
+        [
+          {
+            "node": "Sms resultat provisoire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Recours Request": {
+      "main": [
+        [
+          {
+            "node": "demande enregistree",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[q1] Enregistrer voeux": {
+      "main": [
+        [
+          {
+            "node": "[q0→q1] Journal transition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparation SMS Succès (q5)": {
+      "main": [
+        [
+          {
+            "node": "Validation Finale Recours (q7)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparation SMS Maintien (q6)": {
+      "main": [
+        [
+          {
+            "node": "Validation Finale Recours (q7)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "[q0] SMS entrant — Twilio Trigger": {
+      "main": [
+        [
+          {
+            "node": "Identifier type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sms resultat provisoire": {
+      "main": [
+        [
+          {
+            "node": "Wait 24h (simulation 5min)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerte": {
+      "main": [
+        [
+          {
+            "node": "Wait 24h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait 24h": {
+      "main": [
+        [
+          {
+            "node": "Fetch Updated Students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clôture Automatique Silencieux (q7)": {
+      "main": [
+        [
+          {
+            "node": "Préparation SMS Succès (q5)3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validation Finale Recours (q7)": {
+      "main": [
+        [
+          {
+            "node": "Préparation SMS Succès (q5)2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validation Finale Recours (q7)1": {
+      "main": [
+        [
+          {
+            "node": "Préparation SMS Succès (q5)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f5ad3796-a28c-415b-b1a8-084cf1b19c31",
+  "meta": {
+    "instanceId": "ad46def059ee0d5aa8895bbcd914f8a7d88fbaeae3f4c67420c9d1edb426f2b3"
+  },
+  "id": "4sZE89DPgzaGoG39",
+  "tags": []
+}
